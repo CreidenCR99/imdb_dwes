@@ -23,15 +23,15 @@ public class Role {
     @ManyToOne
     @JoinColumn(name = "movie_id", nullable = false)
     @ToString.Exclude
-    private Movie movie;
+    private Movie pelicula;
 
     // En Java es characterName, pero el script SQL espera exactamente la columna "role"
-    @Column(name = "role", nullable = false, length = 100)
+    @Column(name = "role")
     private String characterName;
 
     public Role(Actor actor, Movie movie, String characterName) {
         this.actor = actor;
-        this.movie = movie;
+        this.pelicula = movie;
         this.characterName = characterName;
     }
 }

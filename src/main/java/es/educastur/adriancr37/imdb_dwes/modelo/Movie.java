@@ -39,7 +39,7 @@ public class Movie {
             inverseJoinColumns = @JoinColumn(name = "director_id")
     )
     @ToString.Exclude
-    private Set<Director> directors = new HashSet<>();
+    private Set<Director> directores = new HashSet<>();
 
     @ManyToMany
     @JoinTable(
@@ -48,11 +48,15 @@ public class Movie {
             inverseJoinColumns = @JoinColumn(name = "genre_id")
     )
     @ToString.Exclude
-    private Set<Genre> genres = new HashSet<>();
+    private Set<Genre> genero = new HashSet<>();
 
-    @OneToMany(mappedBy = "movie")
+    @OneToMany(mappedBy = "pelicula")
     @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
+
+    @OneToMany(mappedBy = "pelicula")
+    @ToString.Exclude
+    private Set<Comment> comentario = new HashSet<>();
 
 
     public Movie(String nombre, Integer year, Float valoracion, String posterUrl) {

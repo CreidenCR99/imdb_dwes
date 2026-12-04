@@ -27,9 +27,9 @@ public class Director {
     @Column(name = "last_name")
     private String apellido;
 
-    @ManyToMany(mappedBy = "directors")
+    @ManyToMany(mappedBy = "directores")
     @ToString.Exclude
-    private Set<Movie> movies = new HashSet<>();
+    private Set<Movie> peliculas = new HashSet<>();
 
 
     public Director(String nombre, String apellido) {

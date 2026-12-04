@@ -21,11 +21,11 @@ public class Genre {
     @Column(name = "name")
     private String nombre;
 
-    @ManyToMany(mappedBy = "genres")
+    @ManyToMany(mappedBy = "genero")
     @ToString.Exclude
-    private Set<Movie> movies = new HashSet<>();
+    private Set<Movie> peliculas = new HashSet<>();
 
-    public Genre(String name) {
+    public Genre(String nombre) {
         this.nombre = nombre;
     }
 }
