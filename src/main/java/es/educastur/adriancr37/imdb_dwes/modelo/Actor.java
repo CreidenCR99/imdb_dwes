@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "actors")
 @Getter
@@ -27,8 +30,13 @@ public class Actor {
     @Column(name = "last_name")
     private String apellido;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "gender")
     private Gender genero;
+
+    @OneToMany(mappedBy = "actor")
+    @ToString.Exclude
+    private Set<Role> roles = new HashSet<>();
 
     public Actor(String nombre, String apellido, Gender genero) {
         this.nombre = nombre;

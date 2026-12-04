@@ -6,6 +6,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "directors")
 @Getter
@@ -23,6 +26,11 @@ public class Director {
 
     @Column(name = "last_name")
     private String apellido;
+
+    @ManyToMany(mappedBy = "directors")
+    @ToString.Exclude
+    private Set<Movie> movies = new HashSet<>();
+
 
     public Director(String nombre, String apellido) {
         this.nombre = nombre;
