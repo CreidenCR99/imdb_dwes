@@ -25,7 +25,7 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
               AND (:valoracionMinima IS NULL OR m.valoracion >= :valoracionMinima)
             ORDER BY m.valoracion DESC, m.nombre ASC
             """)
-    List<Movie> buscarPeliculas(
+    List<Movie> searchPeliculas(
             @Param("titulo") String titulo,
             @Param("generoId") Integer generoId,
             @Param("yearDesde") Integer yearDesde,
