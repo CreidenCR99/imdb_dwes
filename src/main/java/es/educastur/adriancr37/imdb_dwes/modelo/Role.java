@@ -7,31 +7,39 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "roles")
-@Getter @Setter @NoArgsConstructor @ToString
+@Table(name = "roles",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_roles_actor_movie_role",
+                columnNames = {"actor_id", "movie_id", "role"}
+        )
+)
+@Getter
+@Setter
+@NoArgsConstructor
+@ToString
 public class Role {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "actor_id", nullable = false)
     @ToString.Exclude
     private Actor actor;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "movie_id", nullable = false)
     @ToString.Exclude
     private Movie pelicula;
 
-    // En Java es characterName, pero el script SQL espera exactamente la columna "role"
-    @Column(name = "role")
-    private String characterName;
+    // En la base de datos la columna se llama "role"
+    @Column(name = "role", nullable = false)
+    private String rol;
 
-    public Role(Actor actor, Movie movie, String characterName) {
+    public Role(Actor actor, Movie pelicula, String rol) {
         this.actor = actor;
-        this.pelicula = movie;
-        this.characterName = characterName;
+        this.pelicula = pelicula;
+        this.rol = rol;
     }
 }

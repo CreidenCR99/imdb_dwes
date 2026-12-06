@@ -21,24 +21,24 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "username")
+    @Column(name = "username", nullable = false, unique = true, length = 50)
     private String usuario;
 
-    @Column(name = "email")
+    @Column(name = "email", nullable = false, unique = true, length = 100)
     private String correo;
 
-    @Column(name = "password")
+    @Column(name = "password", nullable = false)
     private String contrasena;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "user_role")
+    @Column(name = "user_role", nullable = false)
     private UserRole rolUsuario = UserRole.USER;
 
-    @Column(name = "active")
+    @Column(name = "active", nullable = false)
     private boolean activo = true;
 
-    @Column(name = "created_at")
-    private LocalDateTime fechaCreado;
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime fechaCreado = LocalDateTime.now();
 
     @OneToMany(mappedBy = "usuario")
     @ToString.Exclude
@@ -46,17 +46,12 @@ public class User {
 
     @OneToMany(mappedBy = "usuario")
     @ToString.Exclude
-    private Set<MovieList> listaPeliculas = new HashSet<>();
+    private Set<MovieList> listas = new HashSet<>();
 
     public User(String usuario, String correo, String contrasena, UserRole rolUsuario) {
         this.usuario = usuario;
         this.correo = correo;
         this.contrasena = contrasena;
         this.rolUsuario = rolUsuario;
-    }
-
-    @PrePersist
-    void alCrear() {
-        if (fechaCreado == null) fechaCreado = LocalDateTime.now();
     }
 }

@@ -21,10 +21,10 @@ public class Director {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "first_name")
+    @Column(name = "first_name", length = 100)
     private String nombre;
 
-    @Column(name = "last_name")
+    @Column(name = "last_name", length = 100)
     private String apellido;
 
     @ManyToMany(mappedBy = "directores")

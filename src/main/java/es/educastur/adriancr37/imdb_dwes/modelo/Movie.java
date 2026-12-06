@@ -20,7 +20,7 @@ public class Movie {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "name")
+    @Column(name = "name", nullable = false, length = 100)
     private String nombre;
 
     @Column(name = "year")
@@ -29,7 +29,7 @@ public class Movie {
     @Column(name = "rating")
     private Float valoracion;
 
-    @Column(name = "poster_url")
+    @Column(name = "poster_url", length = 500)
     private String posterUrl;
 
     @ManyToMany
@@ -48,15 +48,15 @@ public class Movie {
             inverseJoinColumns = @JoinColumn(name = "genre_id")
     )
     @ToString.Exclude
-    private Set<Genre> genero = new HashSet<>();
+    private Set<Genre> generos = new HashSet<>();
 
-    @OneToMany(mappedBy = "pelicula")
+    @OneToMany(mappedBy = "pelicula", cascade = CascadeType.ALL, orphanRemoval = true)
     @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
 
-    @OneToMany(mappedBy = "pelicula")
+    @OneToMany(mappedBy = "pelicula", cascade = CascadeType.ALL, orphanRemoval = true)
     @ToString.Exclude
-    private Set<Comment> comentario = new HashSet<>();
+    private Set<Comment> comentarios = new HashSet<>();
 
 
     public Movie(String nombre, Integer year, Float valoracion, String posterUrl) {

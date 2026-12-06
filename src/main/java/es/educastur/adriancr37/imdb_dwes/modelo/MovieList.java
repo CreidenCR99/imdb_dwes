@@ -10,7 +10,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-// TODO 4.3a: @Table(name = "movie_lists", uniqueConstraints = ...) para que (user_id, name) sea único
 @Table(name = "movie_lists",
         uniqueConstraints = @UniqueConstraint(
                 name = "uk_movie_lists_user_name",
@@ -27,24 +26,24 @@ public class MovieList {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "name")
+    @Column(name = "name", nullable = false, length = 100)
     private String nombre;
 
-    @Column(name = "description")
+    @Column(name = "description", length = 500)
     private String descripcion;
 
-    @Column(name = "created_at")
-    private LocalDateTime fechaCreado;
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime fechaCreado = LocalDateTime.now();
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
     @ToString.Exclude
     private User usuario;
 
     @ManyToMany
     @JoinTable(
-            name = "movie_list_movies",
-            joinColumns = @JoinColumn(name = "movie_list_id"),
+            name = "movie_lists_movies",
+            joinColumns = @JoinColumn(name = "list_id"),
             inverseJoinColumns = @JoinColumn(name = "movie_id")
     )
     @ToString.Exclude
@@ -54,10 +53,5 @@ public class MovieList {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.usuario = usuario;
-    }
-
-    @PrePersist
-    void alCrear() {
-        if (fechaCreado == null) fechaCreado = LocalDateTime.now();
     }
 }
