@@ -5,7 +5,16 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
+/**
+ * IA: Repositorio Spring Data JPA para la entidad {@link User}.
+ */
 public interface UserRepository extends JpaRepository<User, Long> {
 
+    /**
+     * IA: Busca un usuario por su nombre de usuario único.
+     *
+     * @param usuario nombre de usuario
+     * @return un {@link Optional} con el usuario si existe
+     */
     Optional<User> findByUsuario(String usuario);
 }

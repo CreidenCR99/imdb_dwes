@@ -1,11 +1,23 @@
 package es.educastur.adriancr37.imdb_dwes.modelo;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+/**
+ * IA: Entidad JPA intermedia que representa el papel interpretado por un {@link Actor}
+ * en una {@link Movie} (tabla {@code roles}), con restricción de unicidad por actor, película y rol.
+ */
 @Entity
 @Table(name = "roles",
         uniqueConstraints = @UniqueConstraint(
@@ -37,6 +49,13 @@ public class Role {
     @Column(name = "role", nullable = false)
     private String rol;
 
+    /**
+     * IA: Crea un nuevo papel de reparto asociando un actor, una película y el nombre del personaje.
+     *
+     * @param actor    actor o actriz que interpreta el papel
+     * @param pelicula película a la que pertenece el reparto
+     * @param rol      nombre del personaje (obligatorio, puede ser cadena vacía)
+     */
     public Role(Actor actor, Movie pelicula, String rol) {
         this.actor = actor;
         this.pelicula = pelicula;

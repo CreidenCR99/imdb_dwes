@@ -1,6 +1,14 @@
 package es.educastur.adriancr37.imdb_dwes.modelo;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,6 +17,9 @@ import lombok.ToString;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * IA: Entidad JPA que representa a un actor o actriz (tabla {@code actors}).
+ */
 @Entity
 @Table(name = "actors")
 @Getter
@@ -36,6 +47,13 @@ public class Actor {
     @ToString.Exclude
     private Set<Role> roles = new HashSet<>();
 
+    /**
+     * IA: Crea un nuevo actor o actriz con sus datos básicos.
+     *
+     * @param nombre   nombre de pila
+     * @param apellido apellido
+     * @param genero   género ({@link Gender#M} o {@link Gender#F})
+     */
     public Actor(String nombre, String apellido, Gender genero) {
         this.nombre = nombre;
         this.apellido = apellido;

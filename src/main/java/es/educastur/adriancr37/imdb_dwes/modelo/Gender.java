@@ -1,6 +1,8 @@
 package es.educastur.adriancr37.imdb_dwes.modelo;
 
-// En la tabla de actors la columna gender es char(1), "M" o "F"
+/**
+ * IA: Género de un actor o actriz, guardado por nombre en la columna {@code char(1)} ({@code M} o {@code F}).
+ */
 public enum Gender {
     M, F
 }

@@ -1,7 +1,21 @@
 package es.educastur.adriancr37.imdb_dwes.operaciones;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.*;
-import es.educastur.adriancr37.imdb_dwes.repositorio.*;
+import es.educastur.adriancr37.imdb_dwes.modelo.Actor;
+import es.educastur.adriancr37.imdb_dwes.modelo.Comment;
+import es.educastur.adriancr37.imdb_dwes.modelo.Director;
+import es.educastur.adriancr37.imdb_dwes.modelo.Genre;
+import es.educastur.adriancr37.imdb_dwes.modelo.Movie;
+import es.educastur.adriancr37.imdb_dwes.modelo.MovieList;
+import es.educastur.adriancr37.imdb_dwes.modelo.Role;
+import es.educastur.adriancr37.imdb_dwes.modelo.User;
+import es.educastur.adriancr37.imdb_dwes.repositorio.ActorRepository;
+import es.educastur.adriancr37.imdb_dwes.repositorio.CommentRepository;
+import es.educastur.adriancr37.imdb_dwes.repositorio.DirectorRepository;
+import es.educastur.adriancr37.imdb_dwes.repositorio.GenreRepository;
+import es.educastur.adriancr37.imdb_dwes.repositorio.MovieListRepository;
+import es.educastur.adriancr37.imdb_dwes.repositorio.MovieRepository;
+import es.educastur.adriancr37.imdb_dwes.repositorio.RoleRepository;
+import es.educastur.adriancr37.imdb_dwes.repositorio.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +25,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * IA: Componente con operaciones transaccionales sobre el catálogo de películas.
+ * Se mantiene en un bean separado para que {@link Transactional} actúe mediante proxy
+ * al ser invocado desde la clase de consola.
+ */
 @Component
 @RequiredArgsConstructor
 public class CatalogoOperaciones {
@@ -24,6 +43,12 @@ public class CatalogoOperaciones {
     private final CommentRepository commentRepository;
     private final MovieListRepository movieListRepository;
 
+    /**
+     * IA: Muestra por consola la ficha completa de una película (título, año, nota, géneros y directores),
+     * cargando sus colecciones perezosas dentro de una transacción de solo lectura.
+     *
+     * @param peliculaId identificador de la película
+     */
     @Transactional(readOnly = true)
     public void mostrarFichaPelicula(Integer peliculaId) {
         Optional<Movie> encontrada = movieRepository.findById(peliculaId);
@@ -51,6 +76,13 @@ public class CatalogoOperaciones {
         System.out.println("Directores: " + String.join(", ", nombresDirectores));
     }
 
+    /**
+     * IA: Crea una película de prueba asociada a Quentin Tarantino, al género Sci-Fi,
+     * a un papel para Kevin Bacon, a un comentario del usuario {@code prueba}
+     * y a su lista «Ciencia ficción».
+     *
+     * @return identificador generado para la película de prueba
+     */
     @Transactional
     public Integer crearPeliculaDePrueba() {
         Optional<Director> directorOpt = directorRepository.findByNombreAndApellido("Quentin", "Tarantino");
@@ -94,6 +126,12 @@ public class CatalogoOperaciones {
         return pelicula.getId();
     }
 
+    /**
+     * IA: Borra físicamente una película, quitándola primero de las listas en las que aparezca
+     * y dejando que las cascadas de {@link Movie} eliminen su reparto y sus comentarios.
+     *
+     * @param peliculaId identificador de la película a borrar
+     */
     @Transactional
     public void borrarPelicula(Integer peliculaId) {
         Optional<Movie> encontrada = movieRepository.findById(peliculaId);

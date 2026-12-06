@@ -5,7 +5,17 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
+/**
+ * IA: Repositorio Spring Data JPA para la entidad {@link Actor}.
+ */
 public interface ActorRepository extends JpaRepository<Actor, Integer> {
 
+    /**
+     * IA: Busca un actor o actriz por su nombre y apellido exactos.
+     *
+     * @param nombre   nombre de pila del actor
+     * @param apellido apellido del actor
+     * @return un {@link Optional} con el actor si existe
+     */
     Optional<Actor> findByNombreAndApellido(String nombre, String apellido);
 }

@@ -1,0 +1,124 @@
+=== 1. Ficha de la película con id 207992: título, año, nota, géneros y directores ===
+Título: Matrix, The
+Año: 1999
+Nota: 8.5
+Géneros: Action, Sci-Fi, Thriller
+Directores: Andy Wachowski, Larry Wachowski
+
+=== 2. Reparto de esa película: actor y papel, ordenado por apellido ===
+Total de papeles: 36
+  - Julian Arahanga (Apoc)
+  - David (I) Aston (Rhineheart)
+  - Jeremy Ball (Businessman)
+  - Tamara (I) Brown (Potential)
+  - Michael Butcher (Cop Who Captures Neo)
+  - Marcus Chong (Tank)
+  - Steve Dodd (Blind Man)
+  - Matt Doran (Mouse)
+  - Laurence Fishburne (Morpheus)
+  - Gloria Foster (Oracle)
+  - Paul (I) Goddard (Agent Brown)
+  - Denni Gordon (Priestess)
+  - Marc Gray (Choi)
+  - Nigel Harbach (Parking Cop)
+  - Fiona Johnson (Woman in Red)
+  - Harry (I) Lawrence (Old Man)
+  - Bernard Ledger (Big Cop)
+  - Belinda McClory (Switch)
+  - Carrie-Anne Moss (Trinity)
+  - Ada Nicodemou (Dujour)
+  - David (I) O'Connor (FedEx Man)
+  - Joe Pantoliano (Cypher)
+  - Anthony Ray Parker (Dozer)
+  - Janaya Pender (Potential)
+  - Luke Quinton (Security Guard)
+  - Keanu Reeves (Neo)
+  - Chris (III) Scott (Cop)
+  - Robert Simper (Cop)
+  - Robert (VII) Taylor (Agent Jones)
+  - Natalie Tjen (Potential)
+  - Hugo Weaving (Agent Smith)
+  - Adryn White (Potential)
+  - Elenor Witt (Potential)
+  - Rowan Witt (Spoon Boy)
+  - Lawrence Woodward (Guard)
+  - Bill (I) Young (Lieutenant)
+
+=== 3. Filmografía de Kevin Bacon: película, año y papel, ordenada por año ===
+Total de películas: 9
+  - Animal House (1978, Chip Diller)
+  - Footloose (1984, Ren McCormack)
+  - Planes, Trains & Automobiles (1987, Taxi racer)
+  - JFK (1991, Willie O'Keefe)
+  - Few Good Men, A (1992, Capt. Jack Ross)
+  - Apollo 13 (1995, Jack Swigert)
+  - Stir of Echoes (1999, Tom Witzky)
+  - Hollow Man (2000, Sebastian Caine)
+  - Mystic River (2003, Sean Devine)
+
+=== 4. Películas de Quentin Tarantino, ordenadas por año ===
+  - Reservoir Dogs (1992)
+  - Pulp Fiction (1994)
+  - Kill Bill: Vol. 1 (2003)
+  - Kill Bill: Vol. 2 (2004)
+
+=== 5. Películas del género Sci-Fi, de mayor a menor nota ===
+Total de películas: 6
+  - Star Wars (8.8)
+  - Matrix, The (8.5)
+  - Aliens (8.2)
+  - Pi (7.5)
+  - Vanilla Sky (6.9)
+  - Hollow Man (5.3)
+
+=== 6. Las 10 películas con mejor nota; si empatan, por título ===
+  - Godfather, The (9.0)
+  - Shawshank Redemption, The (9.0)
+  - Star Wars (8.8)
+  - Memento (8.7)
+  - Pulp Fiction (8.7)
+  - Fight Club (8.5)
+  - Matrix, The (8.5)
+  - Kill Bill: Vol. 1 (8.4)
+  - Braveheart (8.3)
+  - Garden State (8.3)
+
+=== 7. Películas sin nota ===
+  - Batman Begins (2005)
+  - Pirates of the Caribbean (2003)
+
+=== 8. Películas cuyo título contiene «the», sin distinguir mayúsculas ===
+Total de películas: 6
+  - Godfather, The (1972)
+  - Little Mermaid, The (1989)
+  - Matrix, The (1999)
+  - O Brother, Where Art Thou? (2000)
+  - Pirates of the Caribbean (2003)
+  - Shawshank Redemption, The (1994)
+
+=== 9. Si no existe, crear el usuario "prueba", un comentario suyo sobre la película 207992 y su lista «Ciencia ficción» con las películas de la comprobación 5. Después, leerlos de nuevo de la base de datos ===
+Usuario: prueba (prueba@imdb.local)
+Comentarios de la película 207992: 1
+  - prueba: Un clásico imprescindible de la ciencia ficción.
+Lista "Ciencia ficción" (6 películas):
+  - Aliens
+  - Hollow Man
+  - Matrix, The
+  - Pi
+  - Star Wars
+  - Vanilla Sky
+
+=== 10. Crear una película de prueba con un director, un género, un papel para Kevin Bacon y un comentario del usuario prueba, y añadirla a su lista. Después, borrarla ===
+Antes del borrado:
+  - Películas de Kevin Bacon: 10
+  - Películas en la lista Ciencia ficción: 7
+  - Papeles de la película de prueba: 1
+  - Comentarios de la película de prueba: 1
+Después del borrado:
+  - Películas de Kevin Bacon: 9
+  - Películas en la lista Ciencia ficción: 6
+  - ¿Existe la película de prueba?: false
+  - Papeles de la película de prueba: 0
+  - Comentarios de la película de prueba: 0
+
+Process finished with exit code 0
