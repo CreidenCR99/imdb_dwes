@@ -1,4 +1,4 @@
-package es.educastur.adriancr37.imdb_dwes.modelo;
+package es.educastur.adriancr37.imdb_dwes.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;

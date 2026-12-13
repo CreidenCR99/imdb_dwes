@@ -1,14 +1,14 @@
-package es.educastur.adriancr37.imdb_dwes.operaciones;
+package es.educastur.adriancr37.imdb_dwes.operations;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.Comment;
-import es.educastur.adriancr37.imdb_dwes.modelo.Movie;
-import es.educastur.adriancr37.imdb_dwes.modelo.MovieList;
-import es.educastur.adriancr37.imdb_dwes.modelo.User;
-import es.educastur.adriancr37.imdb_dwes.modelo.UserRole;
-import es.educastur.adriancr37.imdb_dwes.repositorio.CommentRepository;
-import es.educastur.adriancr37.imdb_dwes.repositorio.MovieListRepository;
-import es.educastur.adriancr37.imdb_dwes.repositorio.MovieRepository;
-import es.educastur.adriancr37.imdb_dwes.repositorio.UserRepository;
+import es.educastur.adriancr37.imdb_dwes.model.Comment;
+import es.educastur.adriancr37.imdb_dwes.model.Movie;
+import es.educastur.adriancr37.imdb_dwes.model.MovieList;
+import es.educastur.adriancr37.imdb_dwes.model.User;
+import es.educastur.adriancr37.imdb_dwes.model.UserRole;
+import es.educastur.adriancr37.imdb_dwes.repository.CommentRepository;
+import es.educastur.adriancr37.imdb_dwes.repository.MovieListRepository;
+import es.educastur.adriancr37.imdb_dwes.repository.MovieRepository;
+import es.educastur.adriancr37.imdb_dwes.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;

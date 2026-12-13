@@ -1,6 +1,6 @@
-package es.educastur.adriancr37.imdb_dwes.repositorio;
+package es.educastur.adriancr37.imdb_dwes.repository;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.User;
+import es.educastur.adriancr37.imdb_dwes.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

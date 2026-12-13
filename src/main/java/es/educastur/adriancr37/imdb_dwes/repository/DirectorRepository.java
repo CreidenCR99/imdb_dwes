@@ -1,8 +1,9 @@
-package es.educastur.adriancr37.imdb_dwes.repositorio;
+package es.educastur.adriancr37.imdb_dwes.repository;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.Director;
+import es.educastur.adriancr37.imdb_dwes.model.Director;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -18,4 +19,6 @@ public interface DirectorRepository extends JpaRepository<Director, Integer> {
      * @return un {@link Optional} con el director si existe
      */
     Optional<Director> findByFirstNameAndLastName(String firstName, String lastName);
+
+    List<Director> findByMoviesIdOrderByLastNameAscFirstNameAsc(Integer movieId);
 }

@@ -1,7 +1,10 @@
-package es.educastur.adriancr37.imdb_dwes.repositorio;
+package es.educastur.adriancr37.imdb_dwes.repository;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.MovieList;
+import es.educastur.adriancr37.imdb_dwes.model.Movie;
+import es.educastur.adriancr37.imdb_dwes.model.MovieList;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -27,4 +30,7 @@ public interface MovieListRepository extends JpaRepository<MovieList, Long> {
      * @return lista de {@link MovieList} que incluyen esa película
      */
     List<MovieList> findByMoviesId(Integer movieId);
+
+    @Query("SELECT m FROM MovieList l JOIN l.movies m WHERE l.id = :listId ORDER BY m.name ASC")
+    List<Movie> findMoviesByListIdOrderByNameAsc(@Param("listId") Long listId);
 }

@@ -1,18 +1,17 @@
 package es.educastur.adriancr37.imdb_dwes.app;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.Director;
-import es.educastur.adriancr37.imdb_dwes.modelo.Movie;
-import es.educastur.adriancr37.imdb_dwes.modelo.User;
-import es.educastur.adriancr37.imdb_dwes.operaciones.CatalogoOperaciones;
-import es.educastur.adriancr37.imdb_dwes.operaciones.UsuarioOperaciones;
-import es.educastur.adriancr37.imdb_dwes.repositorio.CommentRepository;
-import es.educastur.adriancr37.imdb_dwes.repositorio.DirectorRepository;
-import es.educastur.adriancr37.imdb_dwes.repositorio.MovieRepository;
-import es.educastur.adriancr37.imdb_dwes.repositorio.RoleRepository;
-import es.educastur.adriancr37.imdb_dwes.repositorio.UserRepository;
+import es.educastur.adriancr37.imdb_dwes.model.Director;
+import es.educastur.adriancr37.imdb_dwes.model.Movie;
+import es.educastur.adriancr37.imdb_dwes.model.User;
+import es.educastur.adriancr37.imdb_dwes.operations.CatalogoOperaciones;
+import es.educastur.adriancr37.imdb_dwes.operations.UsuarioOperaciones;
+import es.educastur.adriancr37.imdb_dwes.repository.CommentRepository;
+import es.educastur.adriancr37.imdb_dwes.repository.DirectorRepository;
+import es.educastur.adriancr37.imdb_dwes.repository.MovieRepository;
+import es.educastur.adriancr37.imdb_dwes.repository.RoleRepository;
+import es.educastur.adriancr37.imdb_dwes.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,7 +20,6 @@ import java.util.Optional;
  * IA: Clase de consola que implementa {@link CommandLineRunner} para ejecutar automáticamente
  * al arrancar las diez comprobaciones del modelo JPA de la entrega 1 (UT2).
  */
-@Component
 @RequiredArgsConstructor
 public class ComprobacionConsola implements CommandLineRunner {
 

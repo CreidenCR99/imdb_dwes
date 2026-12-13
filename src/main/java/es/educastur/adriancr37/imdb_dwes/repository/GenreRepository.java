@@ -1,8 +1,9 @@
-package es.educastur.adriancr37.imdb_dwes.repositorio;
+package es.educastur.adriancr37.imdb_dwes.repository;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.Genre;
+import es.educastur.adriancr37.imdb_dwes.model.Genre;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -17,4 +18,6 @@ public interface GenreRepository extends JpaRepository<Genre, Integer> {
      * @return un {@link Optional} con el género si existe
      */
     Optional<Genre> findByNameIgnoreCase(String name);
+
+    List<Genre> findByMoviesIdOrderByNameAsc(Integer movieId);
 }

@@ -1,6 +1,6 @@
-package es.educastur.adriancr37.imdb_dwes.repositorio;
+package es.educastur.adriancr37.imdb_dwes.repository;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.Role;
+import es.educastur.adriancr37.imdb_dwes.model.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -26,4 +26,6 @@ public interface RoleRepository extends JpaRepository<Role, Integer> {
      * @return lista de papeles ordenados cronológicamente
      */
     List<Role> findByActorFirstNameAndActorLastNameOrderByMovieYearAsc(String firstName, String lastName);
+
+    List<Role> findByActorIdOrderByMovieYearAscMovieNameAsc(Integer actorId);
 }

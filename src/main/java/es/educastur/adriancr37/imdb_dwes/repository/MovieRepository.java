@@ -1,6 +1,6 @@
-package es.educastur.adriancr37.imdb_dwes.repositorio;
+package es.educastur.adriancr37.imdb_dwes.repository;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.Movie;
+import es.educastur.adriancr37.imdb_dwes.model.Movie;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -47,4 +47,8 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
      * @return lista de películas coincidentes
      */
     List<Movie> findByNameContainingIgnoreCaseOrderByNameAsc(String text);
+
+    List<Movie> findTop10ByRatingIsNotNullOrderByRatingDescNameAsc();
+
+    List<Movie> findByDirectorIdOrderByYearAsc();
 }
