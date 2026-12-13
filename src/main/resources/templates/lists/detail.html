@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeza(${list.name})}">
+    <meta charset="UTF-8">
+    <title>Lista · imdb_dwes</title>
+</head>
+<body>
+<header th:replace="~{fragments :: cabecera}">Cabecera</header>
+
+<main>
+    <h1 th:text="${list.name}">Ciencia ficción</h1>
+    <p th:if="${list.description != null}" th:text="${list.description}">Descripción</p>
+    <p class="nota">Lista creada por <strong th:text="${list.ownerName}">ana</strong></p>
+
+    <p th:if="${list.movies.isEmpty()}" class="nota">Esta lista todavía no contiene películas.</p>
+    <div class="rejilla" th:unless="${list.movies.isEmpty()}">
+        <article class="tarjeta" th:each="p : ${list.movies}">
+            <a th:href="@{/movies/{id}(id=${p.id})}" href="../movies/detail.html">
+                <img class="cartel" th:if="${p.posterUrl != null}"
+                     th:src="${p.posterUrl}" th:alt="${p.name}" src="" alt="Cartel">
+                <div class="datos">
+                    <h2 th:text="${p.name}">Aliens</h2>
+                    <div class="meta">
+                        <span th:text="${p.year}">1986</span>
+                        <span class="nota-badge" th:text="${p.rating} ?: 'Sin nota'">8.2</span>
+                    </div>
+                </div>
+            </a>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: pie}">Pie</footer>
+</body>
+</html>
