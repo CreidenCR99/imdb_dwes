@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeza(${movie.name})}">
+    <meta charset="UTF-8">
+    <title>Película · imdb_dwes</title>
+</head>
+<body>
+<header th:replace="~{fragments :: cabecera}">Cabecera</header>
+
+<main>
+    <section class="ficha-cabecera">
+        <img class="cartel-ficha" th:if="${movie.posterUrl != null}"
+             th:src="${movie.posterUrl}" th:alt="${movie.name}" src="" alt="Cartel">
+        <div>
+            <h1 th:text="${movie.name}">Matrix, The</h1>
+            <p>
+                Año: <strong th:text="${movie.year}">1999</strong> ·
+                Nota IMDb: <span class="nota-badge" th:text="${movie.rating} ?: 'Sin nota'">8.5</span>
+            </p>
+
+            <ul class="generos" th:unless="${movie.genres.isEmpty()}">
+                <li th:each="g : ${movie.genres}" th:text="${g}">Sci-Fi</li>
+            </ul>
+
+            <h2>Dirección</h2>
+            <p th:if="${movie.directors.isEmpty()}" class="nota">Sin directores registrados.</p>
+            <ul th:unless="${movie.directors.isEmpty()}">
+                <li th:each="d : ${movie.directors}">
+                    <a th:href="@{/directors/{id}(id=${d.id})}" th:text="${d.fullName}">Andy Wachowski</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Reparto</h2>
+        <p th:if="${movie.cast.isEmpty()}" class="nota">No hay reparto registrado para esta película.</p>
+        <table th:unless="${movie.cast.isEmpty()}">
+            <thead>
+            <tr><th>Actor</th><th>Papel</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="papel : ${movie.cast}">
+                <td>
+                    <a th:href="@{/actors/{id}(id=${papel.actorId})}"
+                       th:text="${papel.actorName}">Keanu Reeves</a>
+                </td>
+                <td th:text="${papel.characterName}">Neo</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Comentarios</h2>
+        <p th:if="${movie.comments.isEmpty()}" class="nota">Todavía no hay comentarios para esta película.</p>
+        <article class="comentario" th:each="c : ${movie.comments}">
+            <div class="cab">
+                <strong th:text="${c.authorName}">luis</strong>
+                <span class="nota" th:text="${#temporals.format(c.createdAt, 'dd/MM/yyyy HH:mm')}">10/11/2026 21:05</span>
+                <span class="editado" th:if="${c.edited}">editado</span>
+            </div>
+            <p th:text="${c.text}">Texto del comentario</p>
+        </article>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: pie}">Pie</footer>
+</body>
+</html>
