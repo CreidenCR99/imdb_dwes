@@ -1,48 +1,37 @@
 package es.educastur.adriancr37.imdb_dwes.modelo;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.util.HashSet;
 import java.util.Set;
 
 /**
- * IA: Entidad JPA que representa un género cinematográfico (tabla {@code genres}).
+ * Género cinematográfico. Tabla existente: genres (creada por imdb_dwes_entidades.sql
+ * con los 16 géneros de los datos: Action, Adventure, ..., War).
+ *
+ * Lado inverso de la relación muchos a muchos con Movie; la tabla intermedia
+ * movies_genres la crea Hibernate a partir de Movie.genres.
  */
 @Entity
-@Table(name = "genres")
+@Table(
+        name = "genres",
+        // Mismo nombre que la clave única del script, para que Hibernate no cree otra.
+        uniqueConstraints = @UniqueConstraint(name = "uk_genres_name", columnNames = "name"))
 @Getter
 @Setter
 @NoArgsConstructor
-@ToString
 public class Genre {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "name", nullable = false, unique = true, length = 100)
-    private String nombre;
+    @Column(nullable = false, length = 100)
+    private String name;
 
-    @ManyToMany(mappedBy = "generos")
-    @ToString.Exclude
-    private Set<Movie> peliculas = new HashSet<>();
-
-    /**
-     * IA: Crea un nuevo género cinematográfico.
-     *
-     * @param nombre nombre único del género
-     */
-    public Genre(String nombre) {
-        this.nombre = nombre;
-    }
+    @ManyToMany(mappedBy = "genres")
+    private Set<Movie> movies = new HashSet<>();
 }

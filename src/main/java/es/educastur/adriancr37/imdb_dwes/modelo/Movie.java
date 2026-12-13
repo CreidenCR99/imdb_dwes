@@ -1,91 +1,76 @@
 package es.educastur.adriancr37.imdb_dwes.modelo;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.util.HashSet;
 import java.util.Set;
 
 /**
- * IA: Entidad JPA que representa una película del catálogo (tabla {@code movies}).
- * Es el lado propietario de las relaciones muchos a muchos con {@link Director} y {@link Genre},
- * y propaga en cascada el borrado hacia su reparto ({@link Role}) y sus comentarios ({@link Comment}).
+ * Película. Tabla existente: movies (creada por imdb_dwes_entidades.sql).
+ *
+ * Relaciones:
+ *  - Movie *--* Director  -> @ManyToMany; Hibernate crea la tabla intermedia movies_directors.
+ *  - Movie *--* Genre     -> @ManyToMany; Hibernate crea la tabla intermedia movies_genres.
+ *  - Movie 1--* Role      -> lado inverso de la clase asociación Role (reparto).
+ *  - Movie 1--* Comment   -> lado inverso de los comentarios de usuarios.
+ *  - Las listas de usuario (MovieList) apuntan a Movie; Movie no las conoce (unidireccional).
+ *
+ * Las colecciones son Set (no List): así Hibernate genera clave primaria compuesta
+ * en las tablas intermedias, y el INSERT IGNORE del script de relaciones no duplica filas.
  */
 @Entity
 @Table(name = "movies")
 @Getter
 @Setter
 @NoArgsConstructor
-@ToString
 public class Movie {
 
+    // Integer (no Long): la columna id existente es int(11). Las claves ajenas que genera
+    // Hibernate deben tener el mismo tipo, o MariaDB rechaza la FK.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "name", nullable = false, length = 100)
-    private String nombre;
+    @Column(length = 100)
+    private String name;
 
-    @Column(name = "year")
     private Integer year;
 
-    @Column(name = "rating")
-    private Float valoracion;
+    // Columna float que puede ser null (Batman Begins, Pirates of the Caribbean): Float, no primitivo.
+    private Float rating;
 
+    // La estrategia de nombres de Spring ya convierte posterUrl en poster_url;
+    // se indica explícitamente para que se vea la correspondencia.
     @Column(name = "poster_url", length = 500)
     private String posterUrl;
 
+    // Lado propietario de la relación: aquí se define la tabla intermedia.
     @ManyToMany
     @JoinTable(
             name = "movies_directors",
             joinColumns = @JoinColumn(name = "movie_id"),
-            inverseJoinColumns = @JoinColumn(name = "director_id")
-    )
-    @ToString.Exclude
-    private Set<Director> directores = new HashSet<>();
+            inverseJoinColumns = @JoinColumn(name = "director_id"))
+    private Set<Director> directors = new HashSet<>();
 
+    // Lado propietario de la relación con Genre.
     @ManyToMany
     @JoinTable(
             name = "movies_genres",
             joinColumns = @JoinColumn(name = "movie_id"),
-            inverseJoinColumns = @JoinColumn(name = "genre_id")
-    )
-    @ToString.Exclude
-    private Set<Genre> generos = new HashSet<>();
+            inverseJoinColumns = @JoinColumn(name = "genre_id"))
+    private Set<Genre> genres = new HashSet<>();
 
-    @OneToMany(mappedBy = "pelicula", cascade = CascadeType.ALL, orphanRemoval = true)
-    @ToString.Exclude
-    private Set<Role> roles = new HashSet<>();
+    // Borrado físico de películas: al borrar una Movie, Hibernate borra solo las filas de
+    // movies_genres y movies_directors (las gestiona Movie). Su reparto y sus comentarios se
+    // borran con ella gracias a CascadeType.REMOVE. Las listas no: MovieList es el lado
+    // propietario de movie_lists_movies, así que el servicio quita antes la película de
+    // cada lista que la contenga; si no, la clave ajena impide el borrado.
+    @OneToMany(mappedBy = "movie", cascade = CascadeType.REMOVE)
+    private Set<Role> cast = new HashSet<>();
 
-    @OneToMany(mappedBy = "pelicula", cascade = CascadeType.ALL, orphanRemoval = true)
-    @ToString.Exclude
-    private Set<Comment> comentarios = new HashSet<>();
-
-    /**
-     * IA: Crea una nueva película con sus datos principales.
-     *
-     * @param nombre     título de la película
-     * @param year       año de estreno
-     * @param valoracion nota en IMDb (admite {@code null})
-     * @param posterUrl  URL del cartel de estreno (admite {@code null})
-     */
-    public Movie(String nombre, Integer year, Float valoracion, String posterUrl) {
-        this.nombre = nombre;
-        this.year = year;
-        this.valoracion = valoracion;
-        this.posterUrl = posterUrl;
-    }
+    @OneToMany(mappedBy = "movie", cascade = CascadeType.REMOVE)
+    private Set<Comment> comments = new HashSet<>();
 }

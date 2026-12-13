@@ -13,9 +13,9 @@ public interface DirectorRepository extends JpaRepository<Director, Integer> {
     /**
      * IA: Busca un director o directora por su nombre y apellido exactos.
      *
-     * @param nombre   nombre de pila del director
-     * @param apellido apellido del director
+     * @param firstName nombre de pila del director
+     * @param lastName  apellido del director
      * @return un {@link Optional} con el director si existe
      */
-    Optional<Director> findByNombreAndApellido(String nombre, String apellido);
+    Optional<Director> findByFirstNameAndLastName(String firstName, String lastName);
 }

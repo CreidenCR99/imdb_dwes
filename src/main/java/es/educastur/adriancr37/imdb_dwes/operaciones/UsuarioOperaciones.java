@@ -37,32 +37,56 @@ public class UsuarioOperaciones {
      */
     @Transactional
     public void crearDatosDePruebaSiNoExisten() {
-        Optional<User> usuarioOpt = userRepository.findByUsuario("prueba");
+        Optional<User> usuarioOpt = userRepository.findByUsername("prueba");
         User usuario;
         if (usuarioOpt.isPresent()) {
             usuario = usuarioOpt.get();
         } else {
-            usuario = new User("prueba", "prueba@imdb.local", "12345678", UserRole.USER);
+            usuario = new User();
+            usuario.setUsername("prueba");
+            usuario.setEmail("prueba@imdb.local");
+            usuario.setPassword("12345678");
+            usuario.setUserRole(UserRole.USER);
             usuario = userRepository.save(usuario);
         }
 
-        if (!commentRepository.existsByUsuarioIdAndPeliculaId(usuario.getId(), 207992)) {
+        if (!commentRepository.existsByAuthorIdAndMovieId(usuario.getId(), 207992)) {
             Optional<Movie> peliculaOpt = movieRepository.findById(207992);
             if (peliculaOpt.isEmpty()) {
                 throw new IllegalArgumentException("No existe la película 207992");
             }
-            Comment comentario = new Comment("Un clásico imprescindible de la ciencia ficción.", usuario, peliculaOpt.get());
+            Comment comentario = new Comment();
+            comentario.setText("Un clásico imprescindible de la ciencia ficción.");
+            comentario.setAuthor(usuario);
+            comentario.setMovie(peliculaOpt.get());
             commentRepository.save(comentario);
         }
 
-        Optional<MovieList> listaOpt = movieListRepository.findByUsuarioIdAndNombre(usuario.getId(), "Ciencia ficción");
+        Optional<MovieList> listaOpt = movieListRepository.findByOwnerIdAndName(usuario.getId(), "Ciencia ficción");
         if (listaOpt.isEmpty()) {
-            MovieList lista = new MovieList("Ciencia ficción", "Películas del género Sci-Fi", usuario);
-            List<Movie> peliculasSciFi = movieRepository.findByGenerosNombreIgnoreCaseOrderByValoracionDesc("Sci-Fi");
+            MovieList lista = new MovieList();
+            lista.setName("Ciencia ficción");
+            lista.setDescription("Películas del género Sci-Fi");
+            lista.setOwner(usuario);
+            List<Movie> peliculasSciFi = movieRepository.findByGenresNameIgnoreCaseOrderByRatingDesc("Sci-Fi");
             for (Movie pelicula : peliculasSciFi) {
-                lista.getPeliculas().add(pelicula);
+                lista.getMovies().add(pelicula);
             }
             movieListRepository.save(lista);
+        }
+    }
+
+    /**
+     * IA: Muestra los comentarios de una película accediendo al autor dentro de una transacción.
+     *
+     * @param peliculaId identificador de la película
+     */
+    @Transactional(readOnly = true)
+    public void mostrarComentariosDePelicula(Integer peliculaId) {
+        List<Comment> comentarios = commentRepository.findByMovieIdOrderByCreatedAtDesc(peliculaId);
+        System.out.println("Comentarios de la película " + peliculaId + ": " + comentarios.size());
+        for (Comment comentario : comentarios) {
+            System.out.println("  - " + comentario.getAuthor().getUsername() + ": " + comentario.getText());
         }
     }
 
@@ -77,12 +101,12 @@ public class UsuarioOperaciones {
         MovieList lista = buscarLista(nombreUsuario, nombreLista);
 
         List<String> titulos = new ArrayList<>();
-        for (Movie pelicula : lista.getPeliculas()) {
-            titulos.add(pelicula.getNombre());
+        for (Movie pelicula : lista.getMovies()) {
+            titulos.add(pelicula.getName());
         }
         Collections.sort(titulos);
 
-        System.out.println("Lista \"" + lista.getNombre() + "\" (" + titulos.size() + " películas):");
+        System.out.println("Lista \"" + lista.getName() + "\" (" + titulos.size() + " películas):");
         for (String titulo : titulos) {
             System.out.println("  - " + titulo);
         }
@@ -98,15 +122,15 @@ public class UsuarioOperaciones {
     @Transactional(readOnly = true)
     public int contarPeliculasDeLista(String nombreUsuario, String nombreLista) {
         MovieList lista = buscarLista(nombreUsuario, nombreLista);
-        return lista.getPeliculas().size();
+        return lista.getMovies().size();
     }
 
     private MovieList buscarLista(String nombreUsuario, String nombreLista) {
-        Optional<User> usuarioOpt = userRepository.findByUsuario(nombreUsuario);
+        Optional<User> usuarioOpt = userRepository.findByUsername(nombreUsuario);
         if (usuarioOpt.isEmpty()) {
             throw new IllegalArgumentException("No existe el usuario " + nombreUsuario);
         }
-        Optional<MovieList> listaOpt = movieListRepository.findByUsuarioIdAndNombre(usuarioOpt.get().getId(), nombreLista);
+        Optional<MovieList> listaOpt = movieListRepository.findByOwnerIdAndName(usuarioOpt.get().getId(), nombreLista);
         if (listaOpt.isEmpty()) {
             throw new IllegalArgumentException("No existe la lista " + nombreLista);
         }

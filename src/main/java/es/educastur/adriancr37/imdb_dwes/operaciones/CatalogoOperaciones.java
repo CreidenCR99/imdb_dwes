@@ -28,7 +28,7 @@ import java.util.Optional;
 /**
  * IA: Componente con operaciones transaccionales sobre el catálogo de películas.
  * Se mantiene en un bean separado para que {@link Transactional} actúe mediante proxy
- * al ser invocado desde la clase de consola.
+ * al ser invocado desde la clase de consola y permita acceder a relaciones {@code LAZY}.
  */
 @Component
 @RequiredArgsConstructor
@@ -57,23 +57,56 @@ public class CatalogoOperaciones {
         }
         Movie pelicula = encontrada.get();
 
-        System.out.println("Título: " + pelicula.getNombre());
+        System.out.println("Título: " + pelicula.getName());
         System.out.println("Año: " + pelicula.getYear());
-        System.out.println("Nota: " + pelicula.getValoracion());
+        System.out.println("Nota: " + pelicula.getRating());
 
         List<String> nombresGeneros = new ArrayList<>();
-        for (Genre genero : pelicula.getGeneros()) {
-            nombresGeneros.add(genero.getNombre());
+        for (Genre genero : pelicula.getGenres()) {
+            nombresGeneros.add(genero.getName());
         }
         Collections.sort(nombresGeneros);
         System.out.println("Géneros: " + String.join(", ", nombresGeneros));
 
         List<String> nombresDirectores = new ArrayList<>();
-        for (Director director : pelicula.getDirectores()) {
-            nombresDirectores.add(director.getNombre() + " " + director.getApellido());
+        for (Director director : pelicula.getDirectors()) {
+            nombresDirectores.add(director.getFirstName() + " " + director.getLastName());
         }
         Collections.sort(nombresDirectores);
         System.out.println("Directores: " + String.join(", ", nombresDirectores));
+    }
+
+    /**
+     * IA: Muestra el reparto de una película ordenado por apellido del actor.
+     * Se ejecuta en transacción porque {@code Role.actor} tiene carga {@code LAZY}.
+     *
+     * @param peliculaId identificador de la película
+     */
+    @Transactional(readOnly = true)
+    public void mostrarRepartoPelicula(Integer peliculaId) {
+        List<Role> reparto = roleRepository.findByMovieIdOrderByActorLastNameAscActorFirstNameAsc(peliculaId);
+        System.out.println("Total de papeles: " + reparto.size());
+        for (Role role : reparto) {
+            String nombreCompleto = role.getActor().getFirstName() + " " + role.getActor().getLastName();
+            System.out.println("  - " + nombreCompleto + " (" + role.getCharacterName() + ")");
+        }
+    }
+
+    /**
+     * IA: Muestra la filmografía de un actor ordenada por año ascendente.
+     * Se ejecuta en transacción porque {@code Role.movie} tiene carga {@code LAZY}.
+     *
+     * @param firstName nombre del actor
+     * @param lastName  apellido del actor
+     */
+    @Transactional(readOnly = true)
+    public void mostrarFilmografiaActor(String firstName, String lastName) {
+        List<Role> filmografia = roleRepository.findByActorFirstNameAndActorLastNameOrderByMovieYearAsc(firstName, lastName);
+        System.out.println("Total de películas: " + filmografia.size());
+        for (Role role : filmografia) {
+            Movie pelicula = role.getMovie();
+            System.out.println("  - " + pelicula.getName() + " (" + pelicula.getYear() + ", " + role.getCharacterName() + ")");
+        }
     }
 
     /**
@@ -85,42 +118,51 @@ public class CatalogoOperaciones {
      */
     @Transactional
     public Integer crearPeliculaDePrueba() {
-        Optional<Director> directorOpt = directorRepository.findByNombreAndApellido("Quentin", "Tarantino");
+        Optional<Director> directorOpt = directorRepository.findByFirstNameAndLastName("Quentin", "Tarantino");
         if (directorOpt.isEmpty()) {
             throw new IllegalArgumentException("No existe el director Quentin Tarantino");
         }
-        Optional<Genre> generoOpt = genreRepository.findByNombreIgnoreCase("Sci-Fi");
+        Optional<Genre> generoOpt = genreRepository.findByNameIgnoreCase("Sci-Fi");
         if (generoOpt.isEmpty()) {
             throw new IllegalArgumentException("No existe el género Sci-Fi");
         }
-        Optional<Actor> actorOpt = actorRepository.findByNombreAndApellido("Kevin", "Bacon");
+        Optional<Actor> actorOpt = actorRepository.findByFirstNameAndLastName("Kevin", "Bacon");
         if (actorOpt.isEmpty()) {
             throw new IllegalArgumentException("No existe el actor Kevin Bacon");
         }
-        Optional<User> usuarioOpt = userRepository.findByUsuario("prueba");
+        Optional<User> usuarioOpt = userRepository.findByUsername("prueba");
         if (usuarioOpt.isEmpty()) {
             throw new IllegalArgumentException("No existe el usuario prueba");
         }
         User usuario = usuarioOpt.get();
 
-        Optional<MovieList> listaOpt = movieListRepository.findByUsuarioIdAndNombre(usuario.getId(), "Ciencia ficción");
+        Optional<MovieList> listaOpt = movieListRepository.findByOwnerIdAndName(usuario.getId(), "Ciencia ficción");
         if (listaOpt.isEmpty()) {
             throw new IllegalArgumentException("No existe la lista Ciencia ficción");
         }
 
-        Movie pelicula = new Movie("Película de prueba UT2", 2026, 7.5f, null);
-        pelicula.getDirectores().add(directorOpt.get());
-        pelicula.getGeneros().add(generoOpt.get());
+        Movie pelicula = new Movie();
+        pelicula.setName("Película de prueba UT2");
+        pelicula.setYear(2026);
+        pelicula.setRating(7.5f);
+        pelicula.getDirectors().add(directorOpt.get());
+        pelicula.getGenres().add(generoOpt.get());
         pelicula = movieRepository.save(pelicula);
 
-        Role rol = new Role(actorOpt.get(), pelicula, "Rol de prueba");
+        Role rol = new Role();
+        rol.setActor(actorOpt.get());
+        rol.setMovie(pelicula);
+        rol.setCharacterName("Rol de prueba");
         roleRepository.save(rol);
 
-        Comment comentario = new Comment("Comentario de prueba", usuario, pelicula);
+        Comment comentario = new Comment();
+        comentario.setText("Comentario de prueba");
+        comentario.setAuthor(usuario);
+        comentario.setMovie(pelicula);
         commentRepository.save(comentario);
 
         MovieList lista = listaOpt.get();
-        lista.getPeliculas().add(pelicula);
+        lista.getMovies().add(pelicula);
         movieListRepository.save(lista);
 
         return pelicula.getId();
@@ -141,9 +183,9 @@ public class CatalogoOperaciones {
         Movie pelicula = encontrada.get();
 
         // MovieList -> Movie es unidireccional: quitamos la película de todas las listas antes de borrarla
-        List<MovieList> listas = movieListRepository.findByPeliculasId(peliculaId);
+        List<MovieList> listas = movieListRepository.findByMoviesId(peliculaId);
         for (MovieList lista : listas) {
-            lista.getPeliculas().remove(pelicula);
+            lista.getMovies().remove(pelicula);
             movieListRepository.save(lista);
         }
 

@@ -8,36 +8,36 @@ Proyecto del módulo **Desarrollo Web en Entorno Servidor** (2.º DAW). Versión
 
 ## Modelo de clases
 
-Este es el modelo de clases del proyecto (con los nombres de atributos utilizados en las entidades Java). IntelliJ y GitHub lo dibujan a partir de este bloque.
+Este es el modelo de clases del enunciado general, con los atributos de las entidades Java. IntelliJ y GitHub lo dibujan a partir de este bloque.
 
 ```mermaid
 classDiagram
   direction LR
   class Movie {
     Integer id
-    String nombre
+    String name
     Integer year
-    Float valoracion
+    Float rating
     String posterUrl
   }
   class Director {
     Integer id
-    String nombre
-    String apellido
+    String firstName
+    String lastName
   }
   class Genre {
     Integer id
-    String nombre
+    String name
   }
   class Actor {
     Integer id
-    String nombre
-    String apellido
-    Gender genero
+    String firstName
+    String lastName
+    Gender gender
   }
   class Role {
     Integer id
-    String rol
+    String characterName
   }
   class Gender {
     <<enumeration>>
@@ -46,12 +46,12 @@ classDiagram
   }
   class User {
     Long id
-    String usuario
-    String correo
-    String contrasena
-    UserRole rolUsuario
-    boolean activo
-    LocalDateTime fechaCreado
+    String username
+    String email
+    String password
+    UserRole userRole
+    boolean active
+    LocalDateTime createdAt
   }
   class UserRole {
     <<enumeration>>
@@ -60,15 +60,15 @@ classDiagram
   }
   class Comment {
     Long id
-    String texto
-    LocalDateTime fechaCreado
-    LocalDateTime fechaActualizado
+    String text
+    LocalDateTime createdAt
+    LocalDateTime updatedAt
   }
   class MovieList {
     Long id
-    String nombre
-    String descripcion
-    LocalDateTime fechaCreado
+    String name
+    String description
+    LocalDateTime createdAt
   }
   Movie "1..*" -- "1..*" Director : dirigida por
   Movie "*" -- "1..*" Genre : clasificada en
@@ -112,23 +112,23 @@ classDiagram
 
 ### 1. Lado propietario de cada relación muchos a muchos
 
-En las relaciones `Movie`–`Director` (`Movie.directores`) y `Movie`–`Genre` (`Movie.generos`) el lado propietario es `Movie`, porque en esta aplicación la entidad central es la película: desde ella se asignan sus directores y géneros, y al borrar una película Hibernate limpia automáticamente sus filas en `movies_directors` y `movies_genres`. En `MovieList`–`Movie` (`MovieList.peliculas`) el lado propietario es `MovieList`, ya que la relación es unidireccional y es la lista la que gestiona las películas que contiene sobre la tabla intermedia `movie_lists_movies`.
+En las relaciones `Movie`–`Director` (`Movie.directors`) y `Movie`–`Genre` (`Movie.genres`) el lado propietario es `Movie`, porque en esta aplicación la entidad central es la película: desde ella se asignan sus directores y géneros, y al borrar una película Hibernate limpia automáticamente sus filas en `movies_directors` y `movies_genres`. En `MovieList`–`Movie` (`MovieList.movies`) el lado propietario es `MovieList`, ya que la relación es unidireccional y es la lista la que gestiona las películas que contiene sobre la tabla intermedia `movie_lists_movies`.
 
 ### 2. Por qué `Role` es una clase y no una relación muchos a muchos
 
-Una relación `@ManyToMany` solo sirve cuando la tabla intermedia únicamente contiene las dos claves ajenas. En este caso la relación entre `Actor` y `Movie` tiene un atributo propio obligatorio: el nombre del personaje (`Role.rol`, columna `role`), y además un mismo actor podría tener más de un papel distinto en la misma película. Modelar `Role` como entidad propia permite guardar ese atributo, tener su clave primaria autoincremental y definir una restricción única sobre `(actor_id, movie_id, role)`.
+Una relación `@ManyToMany` solo sirve cuando la tabla intermedia únicamente contiene las dos claves ajenas. En este caso la relación entre `Actor` y `Movie` tiene un atributo propio obligatorio: el nombre del personaje (`Role.characterName`, columna `role`), y además un mismo actor podría tener más de un papel distinto en la misma película. Modelar `Role` como entidad propia permite guardar ese atributo, tener su clave primaria autoincremental y definir una restricción única sobre `(actor_id, movie_id, role)`.
 
 ### 3. Por qué `MovieList` conoce sus películas, pero `Movie` no conoce sus listas
 
-En la aplicación el usuario navega desde sus listas (`MovieList.peliculas`) para ver qué películas contienen, mientras que la ficha de una película nunca muestra en qué listas privadas está guardada. Si la relación fuera bidireccional, ganaríamos poder navegar desde `Movie` a sus listas (lo que facilitaría saber en qué listas aparece al borrarla), pero perderíamos simplicidad y rendimiento: habría que mantener sincronizados ambos lados y `Movie` arrastraría referencias a listas de muchos usuarios que no se necesitan en la mayoría de consultas.
+En la aplicación el usuario navega desde sus listas (`MovieList.movies`) para ver qué películas contienen, mientras que la ficha de una película nunca muestra en qué listas privadas está guardada. Si la relación fuera bidireccional, ganaríamos poder navegar desde `Movie` a sus listas (lo que facilitaría saber en qué listas aparece al borrarla), pero perderíamos simplicidad y rendimiento: habría que mantener sincronizados ambos lados y `Movie` arrastraría referencias a listas de muchos usuarios que no se necesitan en la mayoría de consultas.
 
 ### 4. Cascadas configuradas y qué ocurre en la comprobación 10 si se quitan
 
-En `Movie.roles` y `Movie.comentarios` se ha configurado `cascade = CascadeType.ALL, orphanRemoval = true`, porque el reparto y los comentarios dependen directamente de la película y deben desaparecer con ella al borrarla. En los `@ManyToMany` (`Movie.directores`, `Movie.generos` y `MovieList.peliculas`) no hay cascadas porque borrar una película o una lista no debe borrar directores, géneros ni películas. Si se quitan las cascadas de `Movie`, en la comprobación 10 el borrado de la película de prueba falla con un error de clave ajena (`Cannot delete or update a parent row: a foreign key constraint fails`) porque `roles` y `comments` seguirían apuntando a esa película.
+En `Movie.cast` y `Movie.comments` se ha configurado `cascade = CascadeType.REMOVE`, porque el reparto y los comentarios dependen directamente de la película y deben desaparecer con ella al borrarla. En los `@ManyToMany` (`Movie.directors`, `Movie.genres` y `MovieList.movies`) no hay cascadas porque borrar una película o una lista no debe borrar directores, géneros ni películas. Si se quitan las cascadas de `Movie`, en la comprobación 10 el borrado de la película de prueba falla con un error de clave ajena (`Cannot delete or update a parent row: a foreign key constraint fails`) porque `roles` y `comments` seguirían apuntando a esa película.
 
 ### 5. Cómo se ha evitado `LazyInitializationException` en la consola
 
-Las relaciones `@OneToMany` y `@ManyToMany` tienen carga `LAZY` por defecto, por lo que acceder a ellas fuera de una sesión de Hibernate provoca `LazyInitializationException`. Para evitarlo sin cambiar las relaciones a `EAGER`, las operaciones que recorren colecciones (`CatalogoOperaciones.mostrarFichaPelicula`, `UsuarioOperaciones.mostrarListaDeUsuario`, `UsuarioOperaciones.contarPeliculasDeLista`, `CatalogoOperaciones.borrarPelicula`) se han separado en clases `@Component` aparte con `@Transactional` (y `readOnly = true` en lecturas). Al llamarlas desde otro bean (`ComprobacionConsola`), Spring aplica el proxy transaccional y mantiene la sesión abierta mientras se leen las colecciones.
+Las relaciones `@OneToMany`, `@ManyToMany` y los `@ManyToOne` marcados con `FetchType.LAZY` (`Role`, `Comment` y `MovieList`) requieren una sesión abierta de Hibernate para cargar sus datos; acceder a ellos fuera de sesión provoca `LazyInitializationException`. Para evitarlo sin cambiar las relaciones a `EAGER`, las operaciones que recorren estas relaciones (`CatalogoOperaciones.mostrarFichaPelicula`, `CatalogoOperaciones.mostrarRepartoPelicula`, `CatalogoOperaciones.mostrarFilmografiaActor`, `CatalogoOperaciones.borrarPelicula`, `UsuarioOperaciones.mostrarComentariosDePelicula`, `UsuarioOperaciones.mostrarListaDeUsuario` y `UsuarioOperaciones.contarPeliculasDeLista`) se han separado en clases `@Component` aparte con `@Transactional` (y `readOnly = true` en lecturas). Al llamarlas desde otro bean (`ComprobacionConsola`), Spring aplica el proxy transaccional y mantiene la sesión abierta.
 
 ### 6. Por qué unos `id` son `Integer` y otros pueden ser `Long`
 

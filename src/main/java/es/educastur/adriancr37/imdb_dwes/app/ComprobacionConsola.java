@@ -1,9 +1,7 @@
 package es.educastur.adriancr37.imdb_dwes.app;
 
-import es.educastur.adriancr37.imdb_dwes.modelo.Comment;
 import es.educastur.adriancr37.imdb_dwes.modelo.Director;
 import es.educastur.adriancr37.imdb_dwes.modelo.Movie;
-import es.educastur.adriancr37.imdb_dwes.modelo.Role;
 import es.educastur.adriancr37.imdb_dwes.modelo.User;
 import es.educastur.adriancr37.imdb_dwes.operaciones.CatalogoOperaciones;
 import es.educastur.adriancr37.imdb_dwes.operaciones.UsuarioOperaciones;
@@ -61,68 +59,58 @@ public class ComprobacionConsola implements CommandLineRunner {
 
     private void comprobacion2() {
         System.out.println("\n=== 2. Reparto de esa película: actor y papel, ordenado por apellido ===");
-        List<Role> reparto = roleRepository.findByPeliculaIdOrderByActorApellidoAscActorNombreAsc(207992);
-        System.out.println("Total de papeles: " + reparto.size());
-        for (Role role : reparto) {
-            String nombreCompleto = role.getActor().getNombre() + " " + role.getActor().getApellido();
-            System.out.println("  - " + nombreCompleto + " (" + role.getRol() + ")");
-        }
+        catalogoOperaciones.mostrarRepartoPelicula(207992);
     }
 
     private void comprobacion3() {
         System.out.println("\n=== 3. Filmografía de Kevin Bacon: película, año y papel, ordenada por año ===");
-        List<Role> filmografia = roleRepository.findByActorNombreAndActorApellidoOrderByPeliculaYearAsc("Kevin", "Bacon");
-        System.out.println("Total de películas: " + filmografia.size());
-        for (Role role : filmografia) {
-            Movie pelicula = role.getPelicula();
-            System.out.println("  - " + pelicula.getNombre() + " (" + pelicula.getYear() + ", " + role.getRol() + ")");
-        }
+        catalogoOperaciones.mostrarFilmografiaActor("Kevin", "Bacon");
     }
 
     private void comprobacion4() {
         System.out.println("\n=== 4. Películas de Quentin Tarantino, ordenadas por año ===");
-        Optional<Director> directorOpt = directorRepository.findByNombreAndApellido("Quentin", "Tarantino");
+        Optional<Director> directorOpt = directorRepository.findByFirstNameAndLastName("Quentin", "Tarantino");
         if (directorOpt.isEmpty()) {
             System.out.println("No se ha encontrado al director Quentin Tarantino.");
             return;
         }
-        List<Movie> peliculas = movieRepository.findByDirectoresIdOrderByYearAsc(directorOpt.get().getId());
+        List<Movie> peliculas = movieRepository.findByDirectorsIdOrderByYearAsc(directorOpt.get().getId());
         for (Movie pelicula : peliculas) {
-            System.out.println("  - " + pelicula.getNombre() + " (" + pelicula.getYear() + ")");
+            System.out.println("  - " + pelicula.getName() + " (" + pelicula.getYear() + ")");
         }
     }
 
     private void comprobacion5() {
         System.out.println("\n=== 5. Películas del género Sci-Fi, de mayor a menor nota ===");
-        List<Movie> peliculas = movieRepository.findByGenerosNombreIgnoreCaseOrderByValoracionDesc("Sci-Fi");
+        List<Movie> peliculas = movieRepository.findByGenresNameIgnoreCaseOrderByRatingDesc("Sci-Fi");
         System.out.println("Total de películas: " + peliculas.size());
         for (Movie pelicula : peliculas) {
-            System.out.println("  - " + pelicula.getNombre() + " (" + pelicula.getValoracion() + ")");
+            System.out.println("  - " + pelicula.getName() + " (" + pelicula.getRating() + ")");
         }
     }
 
     private void comprobacion6() {
         System.out.println("\n=== 6. Las 10 películas con mejor nota; si empatan, por título ===");
-        List<Movie> top10 = movieRepository.findTop10ByOrderByValoracionDescNombreAsc();
+        List<Movie> top10 = movieRepository.findTop10ByOrderByRatingDescNameAsc();
         for (Movie pelicula : top10) {
-            System.out.println("  - " + pelicula.getNombre() + " (" + pelicula.getValoracion() + ")");
+            System.out.println("  - " + pelicula.getName() + " (" + pelicula.getRating() + ")");
         }
     }
 
     private void comprobacion7() {
         System.out.println("\n=== 7. Películas sin nota ===");
-        List<Movie> sinNota = movieRepository.findByValoracionIsNullOrderByNombreAsc();
+        List<Movie> sinNota = movieRepository.findByRatingIsNullOrderByNameAsc();
         for (Movie pelicula : sinNota) {
-            System.out.println("  - " + pelicula.getNombre() + " (" + pelicula.getYear() + ")");
+            System.out.println("  - " + pelicula.getName() + " (" + pelicula.getYear() + ")");
         }
     }
 
     private void comprobacion8() {
         System.out.println("\n=== 8. Películas cuyo título contiene «the», sin distinguir mayúsculas ===");
-        List<Movie> peliculas = movieRepository.findByNombreContainingIgnoreCaseOrderByNombreAsc("the");
+        List<Movie> peliculas = movieRepository.findByNameContainingIgnoreCaseOrderByNameAsc("the");
         System.out.println("Total de películas: " + peliculas.size());
         for (Movie pelicula : peliculas) {
-            System.out.println("  - " + pelicula.getNombre() + " (" + pelicula.getYear() + ")");
+            System.out.println("  - " + pelicula.getName() + " (" + pelicula.getYear() + ")");
         }
     }
 
@@ -130,18 +118,13 @@ public class ComprobacionConsola implements CommandLineRunner {
         System.out.println("\n=== 9. Si no existe, crear el usuario \"prueba\", un comentario suyo sobre la película 207992 y su lista «Ciencia ficción» con las películas de la comprobación 5. Después, leerlos de nuevo de la base de datos ===");
         usuarioOperaciones.crearDatosDePruebaSiNoExisten();
 
-        Optional<User> usuarioOpt = userRepository.findByUsuario("prueba");
+        Optional<User> usuarioOpt = userRepository.findByUsername("prueba");
         if (usuarioOpt.isPresent()) {
             User usuario = usuarioOpt.get();
-            System.out.println("Usuario: " + usuario.getUsuario() + " (" + usuario.getCorreo() + ")");
+            System.out.println("Usuario: " + usuario.getUsername() + " (" + usuario.getEmail() + ")");
         }
 
-        List<Comment> comentarios = commentRepository.findByPeliculaIdOrderByFechaCreadoDesc(207992);
-        System.out.println("Comentarios de la película 207992: " + comentarios.size());
-        for (Comment comentario : comentarios) {
-            System.out.println("  - " + comentario.getUsuario().getUsuario() + ": " + comentario.getTexto());
-        }
-
+        usuarioOperaciones.mostrarComentariosDePelicula(207992);
         usuarioOperaciones.mostrarListaDeUsuario("prueba", "Ciencia ficción");
     }
 
@@ -150,12 +133,12 @@ public class ComprobacionConsola implements CommandLineRunner {
         Integer peliculaPruebaId = catalogoOperaciones.crearPeliculaDePrueba();
 
         int peliculasKevinAntes = roleRepository
-                .findByActorNombreAndActorApellidoOrderByPeliculaYearAsc("Kevin", "Bacon").size();
+                .findByActorFirstNameAndActorLastNameOrderByMovieYearAsc("Kevin", "Bacon").size();
         int peliculasListaAntes = usuarioOperaciones.contarPeliculasDeLista("prueba", "Ciencia ficción");
         int papelesPruebaAntes = roleRepository
-                .findByPeliculaIdOrderByActorApellidoAscActorNombreAsc(peliculaPruebaId).size();
+                .findByMovieIdOrderByActorLastNameAscActorFirstNameAsc(peliculaPruebaId).size();
         int comentariosPruebaAntes = commentRepository
-                .findByPeliculaIdOrderByFechaCreadoDesc(peliculaPruebaId).size();
+                .findByMovieIdOrderByCreatedAtDesc(peliculaPruebaId).size();
 
         System.out.println("Antes del borrado:");
         System.out.println("  - Películas de Kevin Bacon: " + peliculasKevinAntes);
@@ -166,13 +149,13 @@ public class ComprobacionConsola implements CommandLineRunner {
         catalogoOperaciones.borrarPelicula(peliculaPruebaId);
 
         int peliculasKevinDespues = roleRepository
-                .findByActorNombreAndActorApellidoOrderByPeliculaYearAsc("Kevin", "Bacon").size();
+                .findByActorFirstNameAndActorLastNameOrderByMovieYearAsc("Kevin", "Bacon").size();
         int peliculasListaDespues = usuarioOperaciones.contarPeliculasDeLista("prueba", "Ciencia ficción");
         boolean existePelicula = movieRepository.existsById(peliculaPruebaId);
         int papelesPruebaDespues = roleRepository
-                .findByPeliculaIdOrderByActorApellidoAscActorNombreAsc(peliculaPruebaId).size();
+                .findByMovieIdOrderByActorLastNameAscActorFirstNameAsc(peliculaPruebaId).size();
         int comentariosPruebaDespues = commentRepository
-                .findByPeliculaIdOrderByFechaCreadoDesc(peliculaPruebaId).size();
+                .findByMovieIdOrderByCreatedAtDesc(peliculaPruebaId).size();
 
         System.out.println("Después del borrado:");
         System.out.println("  - Películas de Kevin Bacon: " + peliculasKevinDespues);

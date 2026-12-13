@@ -14,17 +14,17 @@ public interface MovieListRepository extends JpaRepository<MovieList, Long> {
     /**
      * IA: Busca una lista concreta de un usuario por su nombre.
      *
-     * @param usuarioId identificador del usuario propietario
-     * @param nombre    nombre de la lista
+     * @param ownerId identificador del usuario propietario
+     * @param name    nombre de la lista
      * @return un {@link Optional} con la lista si existe
      */
-    Optional<MovieList> findByUsuarioIdAndNombre(Long usuarioId, String nombre);
+    Optional<MovieList> findByOwnerIdAndName(Long ownerId, String name);
 
     /**
      * IA: Devuelve todas las listas que contienen una película determinada.
      *
-     * @param peliculaId identificador de la película
+     * @param movieId identificador de la película
      * @return lista de {@link MovieList} que incluyen esa película
      */
-    List<MovieList> findByPeliculasId(Integer peliculaId);
+    List<MovieList> findByMoviesId(Integer movieId);
 }

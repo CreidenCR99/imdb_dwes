@@ -13,8 +13,8 @@ public interface GenreRepository extends JpaRepository<Genre, Integer> {
     /**
      * IA: Busca un género por su nombre sin distinguir mayúsculas ni minúsculas.
      *
-     * @param nombre nombre del género
+     * @param name nombre del género
      * @return un {@link Optional} con el género si existe
      */
-    Optional<Genre> findByNombreIgnoreCase(String nombre);
+    Optional<Genre> findByNameIgnoreCase(String name);
 }

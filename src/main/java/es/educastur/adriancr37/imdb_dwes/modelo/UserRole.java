@@ -1,8 +1,6 @@
 package es.educastur.adriancr37.imdb_dwes.modelo;
 
-/**
- * IA: Tipo de usuario de la aplicación ({@code USER} registrado o {@code ADMIN} administrador).
- */
+/** Tipo de usuario de la aplicación (no confundir con Role, el papel de un actor). */
 public enum UserRole {
     USER, ADMIN
 }

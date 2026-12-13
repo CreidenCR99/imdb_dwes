@@ -16,35 +16,35 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
      * @param directorId identificador del director
      * @return lista de películas ordenadas por año
      */
-    List<Movie> findByDirectoresIdOrderByYearAsc(Integer directorId);
+    List<Movie> findByDirectorsIdOrderByYearAsc(Integer directorId);
 
     /**
      * IA: Devuelve las películas de un género concreto ordenadas de mayor a menor valoración.
      *
-     * @param nombreGenero nombre del género (sin distinguir mayúsculas)
+     * @param genreName nombre del género (sin distinguir mayúsculas)
      * @return lista de películas ordenadas por valoración descendente
      */
-    List<Movie> findByGenerosNombreIgnoreCaseOrderByValoracionDesc(String nombreGenero);
+    List<Movie> findByGenresNameIgnoreCaseOrderByRatingDesc(String genreName);
 
     /**
      * IA: Devuelve las 10 películas con mejor valoración, desempatando por título ascendente.
      *
      * @return lista con las 10 películas mejor valoradas
      */
-    List<Movie> findTop10ByOrderByValoracionDescNombreAsc();
+    List<Movie> findTop10ByOrderByRatingDescNameAsc();
 
     /**
      * IA: Devuelve las películas que no tienen valoración asignada, ordenadas alfabéticamente por título.
      *
      * @return lista de películas sin nota
      */
-    List<Movie> findByValoracionIsNullOrderByNombreAsc();
+    List<Movie> findByRatingIsNullOrderByNameAsc();
 
     /**
      * IA: Busca películas cuyo título contenga un texto sin distinguir mayúsculas, ordenadas por título.
      *
-     * @param texto fragmento a buscar dentro del título
+     * @param text fragmento a buscar dentro del título
      * @return lista de películas coincidentes
      */
-    List<Movie> findByNombreContainingIgnoreCaseOrderByNombreAsc(String texto);
+    List<Movie> findByNameContainingIgnoreCaseOrderByNameAsc(String text);
 }

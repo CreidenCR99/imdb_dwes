@@ -13,17 +13,17 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
     /**
      * IA: Comprueba si un usuario ya ha publicado algún comentario sobre una película concreta.
      *
-     * @param usuarioId  identificador del usuario
-     * @param peliculaId identificador de la película
+     * @param authorId identificador del usuario
+     * @param movieId  identificador de la película
      * @return {@code true} si existe al menos un comentario
      */
-    boolean existsByUsuarioIdAndPeliculaId(Long usuarioId, Integer peliculaId);
+    boolean existsByAuthorIdAndMovieId(Long authorId, Integer movieId);
 
     /**
      * IA: Devuelve los comentarios de una película ordenados del más reciente al más antiguo.
      *
-     * @param peliculaId identificador de la película
+     * @param movieId identificador de la película
      * @return lista de comentarios ordenados por fecha de creación descendente
      */
-    List<Comment> findByPeliculaIdOrderByFechaCreadoDesc(Integer peliculaId);
+    List<Comment> findByMovieIdOrderByCreatedAtDesc(Integer movieId);
 }

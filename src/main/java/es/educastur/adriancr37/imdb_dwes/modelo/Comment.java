@@ -1,65 +1,45 @@
 package es.educastur.adriancr37.imdb_dwes.modelo;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 import java.time.LocalDateTime;
 
 /**
- * IA: Entidad JPA que representa un comentario publicado por un {@link User} sobre una {@link Movie}
- * (tabla {@code comments}). La fecha de edición permanece nula hasta que se modifique.
+ * Comentario de un usuario registrado (nunca del administrador) sobre una película.
+ * Tabla creada por Hibernate: comments.
+ *
+ * El autor puede editarlo (se guarda updatedAt) y el administrador puede editarlo o borrarlo.
  */
 @Entity
 @Table(name = "comments")
 @Getter
 @Setter
 @NoArgsConstructor
-@ToString
 public class Comment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "text", nullable = false, length = 1000)
-    private String texto;
+    @Column(nullable = false, length = 1000)
+    private String text;
 
     @Column(name = "created_at", nullable = false)
-    private LocalDateTime fechaCreado = LocalDateTime.now();
+    private LocalDateTime createdAt = LocalDateTime.now();
 
+    // null mientras no se haya editado.
     @Column(name = "updated_at")
-    private LocalDateTime fechaActualizado;
+    private LocalDateTime updatedAt;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    @ToString.Exclude
-    private User usuario;
+    private User author;
 
-    @ManyToOne(optional = false)
+    // movie_id será integer, el mismo tipo que movies.id: la FK se crea sin problemas.
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "movie_id", nullable = false)
-    @ToString.Exclude
-    private Movie pelicula;
-
-    /**
-     * IA: Crea un nuevo comentario con la fecha de publicación actual y sin fecha de edición.
-     *
-     * @param texto    contenido del comentario (máximo 1.000 caracteres)
-     * @param usuario  autor del comentario
-     * @param pelicula película comentada
-     */
-    public Comment(String texto, User usuario, Movie pelicula) {
-        this.texto = texto;
-        this.usuario = usuario;
-        this.pelicula = pelicula;
-    }
+    private Movie movie;
 }
