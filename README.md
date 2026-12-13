@@ -145,3 +145,8 @@ La profesora no ha indicado explícitamente que esté permitida la inteligencia 
 - Revisar la ortografía en la documentación (`README.md`) y redactar los comentarios Javadoc del código (incluyen explícitamente la etiqueta `IA:`).
 - Organizar y optimizar los `import` del proyecto (por ejemplo, sustituyendo `import es.educastur.adriancr37.imdb_dwes.modelo.*;` por cada clase concreta como `Actor` o `Movie`).
 - Resolver dudas generales sobre el funcionamiento de distintos metodos de Java, Srping-Boot, etc.
+
+Durante el desarrollo se creo la estructura del HTML y del CSS con Inteligencia Artificial para probar rapidamente el backend. Se generó unicamente una plantilla de HTML5, la interactividad de Thymeleaf siempre fue hecha 100% manualmente.
+
+Proximamente:
+Antes de entregar la práctica final, estas plantillas y estilos temporales generados con Inteligencia Artificial fueron reemplazados por unos hechos completamente sin Inteligencia Artificial.
