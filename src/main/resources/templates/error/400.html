@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeza('Petición incorrecta')}">
+    <meta charset="UTF-8">
+    <title>Petición incorrecta · imdb_dwes</title>
+</head>
+<body>
+<header th:replace="~{fragments :: cabecera}">Cabecera</header>
+
+<main>
+    <h1>Petición incorrecta (400)</h1>
+    <p th:text="${mensaje} ?: 'La petición no tiene el formato que espera la aplicación.'">Petición incorrecta</p>
+    <p><a th:href="@{/}">Volver a la portada</a></p>
+</main>
+
+<footer th:replace="~{fragments :: pie}">Pie</footer>
+</body>
+</html>

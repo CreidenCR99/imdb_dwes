@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeza('No encontrado')}">
+    <meta charset="UTF-8">
+    <title>No encontrado · imdb_dwes</title>
+</head>
+<body>
+<header th:replace="~{fragments :: cabecera}">Cabecera</header>
+
+<main>
+    <h1>Página o recurso no encontrado (404)</h1>
+    <p th:text="${mensaje} ?: 'La dirección que has escrito no existe en imdb_dwes.'">No encontrado</p>
+    <p th:if="${path != null}" class="nota">Dirección pedida: <code th:text="${path}">/no/existe</code></p>
+    <p><a th:href="@{/}">Volver a la portada</a></p>
+</main>
+
+<footer th:replace="~{fragments :: pie}">Pie</footer>
+</body>
+</html>
