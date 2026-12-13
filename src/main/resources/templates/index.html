@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeza('Portada')}">
+    <meta charset="UTF-8">
+    <title>Portada · imdb_dwes</title>
+</head>
+<body>
+<header th:replace="~{fragments :: cabecera}">Cabecera</header>
+
+<main>
+    <h1>Top 10 películas mejor valoradas</h1>
+
+    <div class="rejilla">
+        <article class="tarjeta" th:each="p : ${movies}">
+            <a th:href="@{/movies/{id}(id=${p.id})}" href="movies/detail.html">
+                <img class="cartel" th:if="${p.posterUrl != null}"
+                     th:src="${p.posterUrl}" th:alt="${p.name}" src="" alt="Cartel">
+                <div class="datos">
+                    <h2 th:text="${p.name}">Matrix, The</h2>
+                    <div class="meta">
+                        <span th:text="${p.year}">1999</span>
+                        <span class="nota-badge" th:text="${p.rating} ?: 'Sin nota'">8.5</span>
+                    </div>
+                </div>
+            </a>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: pie}">Pie</footer>
+</body>
+</html>

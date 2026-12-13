@@ -49,6 +49,4 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
     List<Movie> findByNameContainingIgnoreCaseOrderByNameAsc(String text);
 
     List<Movie> findTop10ByRatingIsNotNullOrderByRatingDescNameAsc();
-
-    List<Movie> findByDirectorIdOrderByYearAsc();
 }
