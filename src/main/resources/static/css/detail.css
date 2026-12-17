@@ -1,0 +1,126 @@
+/* Fichas de película, actor, director, tablas y comentarios */
+.ficha-cabecera {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 1.75rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.cartel-ficha {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: #e5e7eb;
+    display: block;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cartel-ficha:hover {
+    transform: scale(1.02);
+    box-shadow: var(--sombra-hover);
+}
+
+.generos {
+    list-style: none;
+    padding: 0;
+    margin: 0.65rem 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.generos li {
+    background: var(--acento-suave);
+    color: var(--acento);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.generos li:hover {
+    transform: translateY(-1px);
+    background: #f6e4b6;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: var(--superficie);
+    margin-top: 0.75rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+}
+
+th, td {
+    border: 1px solid var(--borde);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+}
+
+th {
+    background: #eef0f4;
+    font-weight: 600;
+}
+
+tbody tr {
+    transition: background-color 0.16s ease;
+}
+
+tbody tr:hover {
+    background: #fafbfe;
+}
+
+tbody td a {
+    display: inline-block;
+    font-weight: 500;
+}
+
+tbody td a:hover {
+    transform: translateX(2px);
+}
+
+tbody td a:active {
+    transform: scale(0.97);
+}
+
+.comentario {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 0.85rem;
+    box-shadow: var(--sombra-suave);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.comentario:hover {
+    border-color: #c8cedb;
+    box-shadow: 0 4px 14px rgba(24, 28, 36, 0.08);
+    transform: translateY(-1px);
+}
+
+.comentario .cab {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: baseline;
+    margin-bottom: 0.4rem;
+}
+
+.comentario p {
+    margin: 0;
+}
+
+.editado {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--acento);
+    background: var(--acento-suave);
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+}
